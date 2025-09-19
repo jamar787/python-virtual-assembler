@@ -1,0 +1,12 @@
+; Here is a simple program to convert a letter to uppercase
+ \t.ORIG\tx0000
+ \tGETC\tR0
+ \tLD\tR1\tMASK
+ \tADD\tR0\tR0\tR1
+ \tPUTC\tR0
+ \tHALT
+; xFFDF is 1111 1111 1101 1111
+; This masks the bit 32
+; a = 97 - 32 = 65 = A
+MASK\t.FILL\txFFE0
+ \t.END

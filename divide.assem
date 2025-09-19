@@ -1,0 +1,29 @@
+ \t.ORIG\tx1000
+; R5, R6 = R1/R0
+; R5 is quotient
+; R6 is remainder
+; Alters R0, R1
+DIV\tLD\tR1\tNUM1
+ \tLD\tR5\tQUOT
+ \tST\tR1\tREMAIN
+LOOP\tLD\tR0\tNUM2
+ \tLD\tR1\tREMAIN
+ \tJSR\tSUB
+ \tBR\tN\tEND
+ \tST\tR6\tREMAIN
+ \tADD\tR5\t#1
+ \tJMP\tLOOP
+END\tPUT\tR5
+ \tPUT\tR6
+ \tHALT
+NUM1\t.SET\t15
+NUM2\t.SET\t5
+QUOT\t.SET\t0
+REMAIN\t.SET\t0
+; R6 = R1 - R0
+;R0 is altered
+SUB\tNOT\tR0\tR0
+ \tADD\tR0\t#1
+ \tADD\tR6\tR1\tR0
+ \tRET
+ \t.END

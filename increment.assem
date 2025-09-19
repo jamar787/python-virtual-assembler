@@ -1,0 +1,7 @@
+; Here is a program that increments a value
+ \t.ORIG\tx0000
+ \tGET\tR0
+ \tADD\tR0\t#1
+ \tPUT\tR0
+ \tHALT\tR0
+ \t.END
